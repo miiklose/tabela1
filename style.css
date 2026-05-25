@@ -1,0 +1,535 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #222222;
+    line-height: 1.6;
+    background-color: #f8f9fa;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.site-header {
+    background-color: #111111; 
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+}
+
+.main-nav ul li {
+    margin-left: 20px;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.main-nav ul li a:hover, 
+.main-nav ul li a.active {
+    color: #bc9c22;
+}
+
+.hero-section {
+    position: relative;
+    background: url('juznifront.png') no-repeat center center/cover;
+    height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.hero-content h1 {
+    font-size: 44px;
+    margin-bottom: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero-content p {
+    font-size: 22px;
+    font-weight: 600;
+    color: #bc9c22;
+}
+
+.cards-section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: #bc9c22;
+    margin: 12px auto 0 auto;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 30px 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 3px solid #111111;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    border-top-color: #bc9c22;
+}
+
+.card-icon {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+}
+
+.status-tag {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #e2e8f0;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 3px;
+    color: #111111;
+}
+
+.team-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.category-title {
+    font-size: 35px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    border-left: 5px solid #bc9c22;
+    padding-left: 15px;
+    color: #111111;
+}
+
+.player-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.player-grid a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.player-card {
+    position: relative;
+    height: 100px;
+    background: linear-gradient(to right, #1a1a1a 22%, #ffffff 22%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: visible;
+    margin-top: 25px;
+}
+
+.player-img {
+    height: 125px; 
+    width: auto;
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    z-index: 2;
+}
+
+.player-info {
+    margin-left: 95px; 
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 25px;
+}
+
+.player-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    color: #111111;
+}
+
+.player-name span {
+    font-size: 15px;
+    color: #666;
+    letter-spacing: 0.5px;
+}
+
+.player-name strong {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.player-number {
+    display: flex;
+    align-items: flex-start;
+}
+
+.player-number .hash {
+    font-size: 14px;
+    color: #999;
+    margin-top: 5px;
+    margin-right: 2px;
+}
+
+.player-number .num {
+    font-size: 40px;
+    font-weight: 800;
+    color: #111111;
+    line-height: 1;
+}
+
+.coach-card {
+    background: linear-gradient(to right, #1a1a1a 22%, #ffffff 22%);
+}
+
+.coach-card .player-name {
+    flex-direction: column;
+    justify-content: center;
+}
+
+.coach-card .role-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #bc9c22; 
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 2px; 
+}
+
+.coach-card .first-name {
+    font-size: 15px;
+    color: #666;
+    margin-top: 0; 
+}
+
+.site-footer {
+    background-color: #111111;
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px 0;
+    font-size: 13px;
+    border-top: 1px solid #2d3748;
+    margin-top: auto; 
+}
+
+.schedule-section {
+    padding: 40px 0;
+}
+
+.results-title {
+    font-size: 29px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 20px;
+    text-transform: none;
+    border-left: 5px solid #bc9c22;
+    padding-left: 15px; 
+}
+
+.match-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.match-time-info {
+    flex: 0 0 200px;
+}
+
+.match-time {
+    font-size: 17px;
+    font-weight: 800;
+    color: #111;
+    line-height: 1.2;
+}
+
+.match-round {
+    font-size: 14px;
+    color: #888;
+    margin-top: 3px;
+    font-weight: 500;
+}
+
+.team-home, .team-away {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    flex: 1;
+}
+
+.team-home {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.team-away {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.team-name-text {
+    max-width: 220px;
+    line-height: 1.2;
+}
+
+.schedule-team-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    margin: 0 15px;
+}
+
+.score-box {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #00f097;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 48px;
+    min-width: 95px;
+    margin: 0 10px;
+}
+
+.score-home {
+    background-color: #00f097;
+    color: #111;
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 50px;
+}
+
+.score-away {
+    background-color: #ffffff;
+    color: #555555;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 45px;
+}
+
+.btn-overview {
+    display: inline-block;
+    text-decoration: none;
+    color: #111;
+    font-size: 16px;
+    font-weight: 700;
+    border: 1px solid #ccc;
+    padding: 10px 24px;
+    border-radius: 25px;
+    transition: all 0.2s ease;
+}
+
+.btn-overview:hover {
+    background-color: #f5f5f5;
+    border-color: #111;
+}
+
+.score-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 10px;
+}
+
+.series-status {
+    font-size: 12px;
+    font-weight: bold;
+    color: #666666;
+    text-align: center;
+}
+
+.table-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.euroleague-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #111111;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    border-radius: 8px;
+}
+
+.euroleague-table th {
+    background-color: #ffffff;
+    color: #666666;
+    font-weight: 600;
+    padding: 12px 16px;
+    text-align: center;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.euroleague-table th:first-child, 
+.euroleague-table td:first-child {
+    text-align: left;
+    font-weight: 700;
+}
+
+.euroleague-table td {
+    padding: 12px 16px;
+    text-align: center;
+    border-bottom: 1px solid #efefef;
+    vertical-align: middle;
+}
+
+.euroleague-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.euroleague-table .rank {
+    display: inline-block;
+    width: 25px;
+    font-weight: 800;
+    color: #111111;
+}
+
+.table-logo {
+    height: 24px;
+    width: auto;
+    object-fit: contain;
+    margin: 0 10px;
+    vertical-align: middle;
+}
+
+.q-tag {
+    font-size: 11px;
+    color: #999999;
+    margin-left: 6px;
+    font-weight: 500;
+}
+
+.zone-playoff-end td {
+    border-bottom: 2px dashed #f97316;
+}
+
+.zone-playin-end td {
+    border-bottom: 2px solid #f97316;
+}
+
+.zone-playoff .rank, .zone-playin .rank {
+    color: #111111;
+}
+
+.highlight-partizan {
+    background-color: #fcfcfc;
+}
+
+.euroleague-table tbody tr.highlight-partizan {
+    background-color: #bc9c22;
+}
+
+.euroleague-table tbody tr.highlight-partizan td,
+.euroleague-table tbody tr.highlight-partizan .rank {
+    color: #ffffff;
+}
+
+.euroleague-table tbody tr.highlight-partizan .q-tag {
+    color: #f1f5f9;
+}
